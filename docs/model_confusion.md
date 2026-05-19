@@ -94,6 +94,24 @@ can score frontier expansions with:
 - model target cross-entropy alone
 - combined frontier scores that blend projlen and model confusion
 
+`monte_carlo_tree_search.py` provides an MCTS alternative for the same state
+space. The tree nodes are positive `B_4` Garside prefixes, children are valid
+simple suffix extensions, UCB chooses which branch to expand, and the transformer
+confusion score is backed up through the visited path. A typical transformer run
+looks like:
+
+```bash
+python monte_carlo_tree_search.py \
+  --p 5 \
+  --max-depth 60 \
+  --iterations 10000 \
+  --rollout-depth 4 \
+  --score-type target_xent \
+  --checkpoint checkpoints/best_transformer/best_model.pt \
+  --device cuda \
+  --out-json artifacts/mcts_target_xent_search.json
+```
+
 That is the main point of the repo: not just that the model fits the factor
 prediction task, but that its confusion profile becomes useful for locating
 promising regions of braid space.
